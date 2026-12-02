@@ -1,0 +1,6 @@
+[
+  {"id": "S-2001", "name": "Alex Example", "email": "alex.example@student.example.edu", "phone": "555-0101", "room": "RM-205", "balance": 0.0, "changes_this_semester": 0},
+  {"id": "S-2002", "name": "Sam Sample", "email": "sam.sample@student.example.edu", "phone": "555-0102", "room": "RM-112", "balance": 45.0, "changes_this_semester": 0},
+  {"id": "S-2003", "name": "Riley Placeholder", "email": "riley.placeholder@student.example.edu", "phone": "555-0103", "room": "RM-210", "balance": 180.0, "changes_this_semester": 0},
+  {"id": "S-2004", "name": "Morgan Testcase", "email": "morgan.testcase@student.example.edu", "phone": "555-0104", "room": "RM-118", "balance": 0.0, "changes_this_semester": 1}
+]

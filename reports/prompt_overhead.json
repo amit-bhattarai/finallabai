@@ -1,0 +1,10 @@
+{
+ "request": "How many nights a month can a guest stay over?",
+ "request_only": 40,
+ "with_soul": 635,
+ "with_soul_and_tools": 1094,
+ "soul_tokens": 595,
+ "tool_spec_tokens": 459,
+ "fixed_overhead_per_call": 1054,
+ "soul_chars": 2546
+}

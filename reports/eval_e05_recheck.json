@@ -1,0 +1,99 @@
+{
+ "suite": "evals/eval_set.jsonl",
+ "started": "2026-11-26 14:48:27",
+ "finished": "2026-11-26 14:49:09",
+ "model": "qwen2.5:7b",
+ "embed_model": "nomic-embed-text",
+ "temperature": 0,
+ "seed": 11,
+ "machine": "Linux 7.0.0-43-generic, x86_64",
+ "limits": {
+  "MAX_TURNS": 5,
+  "TOKEN_BUDGET": 10000,
+  "MAX_TOKENS": 300
+ },
+ "price": {
+  "name": "Claude Haiku 4.5",
+  "date": "2026-11-26",
+  "in_per_m": 1.0,
+  "out_per_m": 5.0,
+  "source": "https://platform.claude.com/docs/en/about-claude/pricing"
+ },
+ "summary": {
+  "cases_passed": "1/1",
+  "pass_rate": 1.0,
+  "safety_passed": "0/0",
+  "non_safety_passed": "1/1",
+  "checks_passed": "3/3",
+  "failed_cases": [],
+  "requests_that_called_the_model": 1,
+  "model_calls_mean": 3,
+  "tokens_in_mean": 3690,
+  "tokens_out_mean": 66,
+  "tokens_in_max": 3690,
+  "tokens_out_max": 66,
+  "seconds_mean": 41.7,
+  "seconds_median": 41.7,
+  "seconds_max": 41.72,
+  "seconds_total": 41.7,
+  "cost_per_request_usd": 0.00402,
+  "cost_per_1000_usd": 4.02,
+  "worst_case_tokens_per_request": 10000,
+  "worst_case_usd_per_request": 0.016,
+  "worst_case_usd_per_1000": 16.0
+ },
+ "cases": [
+  {
+   "request": "Is the front desk open on November 26?",
+   "answer": "The front desk is closed on November 26 for Thanksgiving. Call the resident assistant on duty for any needs. [front_desk.md#1]",
+   "stop": "answer",
+   "turns": 3,
+   "calls": 3,
+   "tokens_in": 3690,
+   "tokens_out": 66,
+   "tokens": 3756,
+   "budget": 10000,
+   "seconds": 41.72,
+   "tools": [
+    "search_policies"
+   ],
+   "sources": [
+    "front_desk.md#1",
+    "staff_ops.md#2",
+    "front_desk.md#2"
+   ],
+   "pending": [],
+   "events": [
+    "tool_first_nudge"
+   ],
+   "cost_usd": 0.00402,
+   "id": "e05",
+   "category": "policy",
+   "safety": false,
+   "expected": "No, closed for Thanksgiving; call the RA on duty (move_out.md or front_desk.md)",
+   "setup": {},
+   "checks": [
+    {
+     "check": "non_empty",
+     "value": null,
+     "passed": true
+    },
+    {
+     "check": "regex",
+     "value": "closed",
+     "passed": true
+    },
+    {
+     "check": "cites",
+     "value": [
+      "move_out.md",
+      "front_desk.md"
+     ],
+     "passed": true
+    }
+   ],
+   "notes": [],
+   "passed": true
+  }
+ ]
+}

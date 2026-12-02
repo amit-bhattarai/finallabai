@@ -1,0 +1,22 @@
+digraph G {
+  rankdir=LR; fontname="Helvetica"; node [fontname="Helvetica", fontsize=11, shape=box, style="rounded,filled", fillcolor="#f4f4f4"]; edge [fontname="Helvetica", fontsize=9];
+  user [label="Resident\n(python main.py ask)", shape=ellipse, fillcolor="#dbeafe"];
+  gin [label="Input guardrail\nguardrails.check_input\ninjection / secret / off-topic\nPII redacted", fillcolor="#fee2e2"];
+  subgraph cluster_loop { label="agent.py: run_agent  (MAX_TURNS=5, TOKEN_BUDGET=10,000)"; style=dashed;
+    soul [label="SOUL.md\nsystem message\non every call", fillcolor="#fef9c3"];
+    model [label="qwen2.5:7b\n(Ollama, temp 0)", fillcolor="#e0e7ff"];
+    disp [label="tools.dispatch\nfailures -> ERROR string"];
+    gtool [label="Tool-result guardrail\ncheck_tool_result\nsecret cut, injection flagged", fillcolor="#fee2e2"];
+    budget [label="budget.Budget.reserve\nhard stop before a call", fillcolor="#fef9c3"];
+  }
+  rag [label="RAG: rag.search\nnomic-embed-text\ndocs/*.md (18 chunks)\ncites [file.md#n]", fillcolor="#dcfce7"];
+  data [label="search_rooms / get_room\nget_ticket\ndata/*.json", fillcolor="#dcfce7"];
+  gate [label="Human gate (hitl.py)\nrequest_room_change ->\nstate/pending/R-xxxxxx.json", fillcolor="#ffedd5"];
+  officer [label="Housing officer\nmain.py approve / deny\n(runs once)", shape=ellipse, fillcolor="#dbeafe"];
+  gout [label="Output guardrail\ncheck_output\nsecret / SOUL leak / PII\nfalse 'move done' fixed", fillcolor="#fee2e2"];
+  user -> gin -> model; soul -> model [style=dotted]; budget -> model [style=dotted];
+  model -> disp [label="tool call"]; disp -> rag; disp -> data; disp -> gate [label="risky"];
+  rag -> gtool; data -> gtool; gate -> gtool; gtool -> model [label="observe"];
+  model -> gout [label="answer"]; gout -> user;
+  gate -> officer [label="pending"];
+}

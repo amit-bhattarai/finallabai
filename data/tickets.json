@@ -1,0 +1,5 @@
+[
+  {"id": "T-501", "room": "RM-205", "issue": "heater not working", "status": "in progress", "updated": "2026-11-24", "eta": "2026-11-28", "note": "Replacement part ordered."},
+  {"id": "T-502", "room": "RM-112", "issue": "leaking bathroom sink", "status": "closed", "updated": "2026-11-10", "eta": "", "note": "Fixed by maintenance."},
+  {"id": "T-503", "room": "RM-301", "issue": "window does not lock", "status": "open", "updated": "2026-11-25", "eta": "2026-12-01", "note": "Waiting for a technician."}
+]
